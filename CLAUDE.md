@@ -27,6 +27,7 @@ For a new game the full chain is `game-planner` (which game?) → `/port-game` (
 - `game-planner` — subagent (`.claude/agents/game-planner.md`) that decides **which** game to port next: it scores candidates against fit criteria and recommends one. Keeps memory of past suggestions in `references/game-suggestions-todo.md`. Runs before `/port-game`; it never writes specs or app code.
 - `/port-game` — project-specific skill (`.agents/skills/port-game/SKILL.md`) that analyzes a source game and generates a porting + Supabase-leaderboard spec following the 05/07/08/09 pattern. It only writes a spec; it never writes app code.
 - `/frontend-design` — always use it when designing or reshaping UI.
+- `mobile-porter` — subagent (`.claude/agents/mobile-porter.md`) that audits and fixes mobile/responsive issues across the whole site (nav, home, library, game-detail, the 4 game players, hall-of-fame, about). Unlike `game-planner`/`game-jam`, it writes production CSS/JSX directly — same role as `skin-designer` but for responsive layout instead of skins. Keeps memory in `references/mobile-responsive-audit.md`.
 
 Existing specs (all `Implementado`): `01` MVP visual · `02` home landing · `03` about + contacto · `04` Supabase base · `05` Asteroides · `06` leaderboard + tabla de juegos · `07` Tetris · `08` Arkanoid · `09` Serpiente.
 
@@ -107,3 +108,4 @@ Path alias `@/*` maps to the repo root (see `tsconfig.json`).
 - `references/started-games/` — source games to port (`02-asteroids`, `03-tetris`, `04-arkanoid` are all done). New sources land here.
 - `references/source-assets/` — raw sprites/audio before they're moved into `public/`.
 - `references/game-suggestions-todo.md` — the `game-planner` subagent's memory: which games were evaluated, with what verdict and when. Read it before proposing a next game; never delete historical rows.
+- `references/mobile-responsive-audit.md` — the `mobile-porter` subagent's memory: per-route/component responsive audit status, findings, and fixes applied. Read it before auditing mobile layout; never delete historical rows.
