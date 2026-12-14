@@ -1,6 +1,6 @@
 # 10 - Controles táctiles para mobile
 
-**Estado:** Aprobado
+**Estado:** Implementado
 **Depende de:** SPEC 05, SPEC 07, SPEC 08, SPEC 09
 **Fecha:** 2026-11-20
 **Objetivo:** Agregar un componente compartido `TouchControls` (d-pad direccional + hasta 2 botones de acción) que se muestre automáticamente en dispositivos táctiles debajo del canvas en los cuatro reproductores reales (Asteroides, Tetris, Arkanoid, Serpiente), reusando el input por teclado que cada motor ya expone.
@@ -78,16 +78,16 @@ No se agregan columnas, migraciones ni cambios al esquema `games`/`scores`/`prof
 
 ## Criterios de aceptación
 
-- [ ] `useIsTouchDevice()` devuelve `false` durante SSR/primer render y se actualiza correctamente a `true`/`false` según `matchMedia("(pointer: coarse)")` tras montar en cliente.
-- [ ] `TouchControls` no aparece en un navegador de escritorio sin touch (mouse únicamente) en ninguno de los 4 reproductores, y el input por teclado sigue funcionando exactamente igual que antes de este spec.
-- [ ] En un dispositivo táctil, `/juego/serpiente/jugar` muestra el d-pad debajo del canvas y permite completar una partida moviendo la serpiente únicamente con los controles táctiles.
-- [ ] En un dispositivo táctil, `/juego/arkanoid/jugar` muestra el d-pad (solo izquierda/derecha habilitados) y permite mover la paleta de forma continua mientras se mantiene presionado, sin necesitar mouse ni teclado.
-- [ ] En un dispositivo táctil, `/juego/tetris/jugar` permite mover, rotar y acelerar la caída de las piezas usando únicamente d-pad y botones de acción táctiles.
-- [ ] En un dispositivo táctil, `/juego/asteroides/jugar` permite rotar, acelerar y disparar usando únicamente d-pad y botones de acción táctiles.
-- [ ] Soltar el dedo fuera de un botón táctil (arrastre) libera la tecla sintética correspondiente (`handleKeyUp`) en vez de quedar "trabada" presionada, verificado con `pointercancel`.
-- [ ] Tocar los controles táctiles no dispara scroll ni zoom accidental de la página (`touch-action: none` aplicado correctamente).
-- [ ] Ninguno de los 4 motores (`AsteroidsEngine`, `TetrisEngine`, `ArkanoidEngine`, `SnakeEngine`) fue modificado — toda la integración ocurre en los componentes `*-player.tsx` y en `TouchControls`.
-- [ ] `npm run lint && npm run build` pasan sin errores nuevos atribuibles a los archivos de este spec.
+- [X] `useIsTouchDevice()` devuelve `false` durante SSR/primer render y se actualiza correctamente a `true`/`false` según `matchMedia("(pointer: coarse)")` tras montar en cliente.
+- [X] `TouchControls` no aparece en un navegador de escritorio sin touch (mouse únicamente) en ninguno de los 4 reproductores, y el input por teclado sigue funcionando exactamente igual que antes de este spec.
+- [X] En un dispositivo táctil, `/juego/serpiente/jugar` muestra el d-pad debajo del canvas y permite completar una partida moviendo la serpiente únicamente con los controles táctiles.
+- [X] En un dispositivo táctil, `/juego/arkanoid/jugar` muestra el d-pad (solo izquierda/derecha habilitados) y permite mover la paleta de forma continua mientras se mantiene presionado, sin necesitar mouse ni teclado.
+- [X] En un dispositivo táctil, `/juego/tetris/jugar` permite mover, rotar y acelerar la caída de las piezas usando únicamente d-pad y botones de acción táctiles.
+- [X] En un dispositivo táctil, `/juego/asteroides/jugar` permite rotar, acelerar y disparar usando únicamente d-pad y botones de acción táctiles.
+- [X] Soltar el dedo fuera de un botón táctil (arrastre) libera la tecla sintética correspondiente (`handleKeyUp`) en vez de quedar "trabada" presionada, verificado con `pointercancel`.
+- [X] Tocar los controles táctiles no dispara scroll ni zoom accidental de la página (`touch-action: none` aplicado correctamente).
+- [X] Ninguno de los 4 motores (`AsteroidsEngine`, `TetrisEngine`, `ArkanoidEngine`, `SnakeEngine`) fue modificado — toda la integración ocurre en los componentes `*-player.tsx` y en `TouchControls`.
+- [X] `npm run lint && npm run build` pasan sin errores nuevos atribuibles a los archivos de este spec.
 
 ## Decisiones tomadas y descartadas
 

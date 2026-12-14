@@ -1159,73 +1159,310 @@ a {
 /* touch controls (mobile) */
 .touch-controls {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
+  justify-content: center;
   margin-top: 16px;
-  padding: 16px;
-  border-radius: 12px;
-  background: rgba(10, 12, 20, 0.6);
-  border: 1px solid rgba(0, 245, 255, 0.25);
   touch-action: none;
   user-select: none;
 }
-.touch-dpad {
+.touch-gp {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  padding: 24px 22px;
   display: grid;
-  grid-template-areas:
-    ".    up    ."
-    "left .     right"
-    ".    down  .";
-  grid-template-columns: 52px 52px 52px;
-  grid-template-rows: 52px 52px 52px;
-  gap: 4px;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  align-items: center;
+  background: linear-gradient(180deg, var(--bg-3) 0%, var(--bg) 100%);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow:
+    0 30px 80px -30px rgba(0, 245, 255, 0.4),
+    0 0 0 1px rgba(255, 255, 255, 0.02),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.6);
+}
+.touch-gp::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border: 1px solid rgba(0, 245, 255, 0.14);
+  border-radius: 18px;
+  pointer-events: none;
+}
+.touch-gp::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.03) 1px,
+    transparent 1px
+  );
+  background-size: 8px 8px;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0.6;
+}
+.touch-gp-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+  z-index: 1;
+}
+.touch-gp-col:first-child {
+  justify-self: start;
+}
+.touch-gp-col:last-child {
+  justify-self: end;
+}
+.touch-dpad {
+  position: relative;
+  width: 156px;
+  height: 156px;
 }
 .touch-dpad-btn {
-  min-width: 48px;
-  min-height: 48px;
+  position: absolute;
+  width: 50px;
+  height: 50px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--mono);
-  font-size: 18px;
-  color: var(--cyan);
-  background: rgba(0, 245, 255, 0.08);
-  border: 1px solid rgba(0, 245, 255, 0.4);
-  border-radius: 8px;
+  padding: 0;
+  color: var(--ink-dim);
+  background: linear-gradient(180deg, var(--bg-3), var(--bg));
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  box-shadow:
+    0 4px 0 #050507,
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.6);
   touch-action: none;
   user-select: none;
+  transition:
+    transform 80ms,
+    box-shadow 140ms,
+    color 140ms,
+    border-color 140ms;
+}
+.touch-dpad-arrow {
+  width: 22px;
+  height: 22px;
+  transition: filter 140ms;
 }
 .touch-dpad-btn:active {
-  background: rgba(0, 245, 255, 0.25);
-  box-shadow: 0 0 10px var(--cyan);
+  transform: translateY(3px);
+  color: var(--cyan);
+  background: linear-gradient(180deg, #08161e, #030a0e);
+  border-color: var(--cyan);
+  box-shadow:
+    0 1px 0 #050507,
+    inset 0 0 16px rgba(0, 245, 255, 0.45),
+    0 0 16px rgba(0, 245, 255, 0.5);
+}
+.touch-dpad-btn:active .touch-dpad-arrow {
+  filter: drop-shadow(0 0 6px var(--cyan)) drop-shadow(0 0 12px var(--cyan));
 }
 .touch-dpad-btn:disabled {
   color: var(--ink-faint);
   background: rgba(255, 255, 255, 0.04);
   border-color: rgba(255, 255, 255, 0.12);
+  pointer-events: none;
+}
+.touch-dpad-btn-up {
+  top: 0;
+  left: 53px;
+}
+.touch-dpad-btn-down {
+  bottom: 0;
+  left: 53px;
+}
+.touch-dpad-btn-left {
+  left: 0;
+  top: 53px;
+}
+.touch-dpad-btn-right {
+  right: 0;
+  top: 53px;
+}
+.touch-dpad-hub {
+  position: absolute;
+  top: 53px;
+  left: 53px;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 50%, var(--bg-3) 0%, var(--bg) 80%);
+  border: 1px solid rgba(0, 245, 255, 0.15);
+  border-radius: 6px;
+  box-shadow:
+    inset 0 0 12px rgba(0, 0, 0, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+.touch-dpad-hub-gem {
+  width: 12px;
+  height: 12px;
+  background: var(--cyan);
+  box-shadow:
+    0 0 10px var(--cyan),
+    inset 0 0 4px rgba(0, 0, 0, 0.5);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  animation: touch-dpad-pulse 2s ease-in-out infinite;
+}
+@keyframes touch-dpad-pulse {
+  50% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
 }
 .touch-action-buttons {
-  display: flex;
-  gap: 14px;
+  position: relative;
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 22px;
+  justify-items: center;
+  align-items: center;
 }
 .touch-action-btn {
-  min-width: 56px;
-  min-height: 56px;
+  position: relative;
+  width: 74px;
+  height: 74px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--pixel);
-  font-size: 12px;
-  color: var(--magenta);
-  background: rgba(255, 0, 110, 0.08);
-  border: 1px solid rgba(255, 0, 110, 0.4);
+  padding: 0;
+  border: 2px solid currentColor;
+  box-shadow:
+    0 6px 0 #050507,
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -4px 8px rgba(0, 0, 0, 0.4);
   touch-action: none;
   user-select: none;
+  transition:
+    transform 80ms,
+    box-shadow 140ms;
+}
+.touch-action-btn-a {
+  color: var(--magenta);
+  background:
+    radial-gradient(
+      circle at 32% 26%,
+      rgba(255, 255, 255, 0.25),
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 50% 55%,
+      rgba(255, 0, 110, 0.7),
+      rgba(110, 0, 40, 0.95) 75%
+    );
+  box-shadow:
+    0 6px 0 #050507,
+    0 0 22px rgba(255, 0, 110, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -4px 8px rgba(0, 0, 0, 0.4);
+}
+.touch-action-btn-b {
+  color: var(--cyan);
+  background:
+    radial-gradient(
+      circle at 32% 26%,
+      rgba(255, 255, 255, 0.25),
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 50% 55%,
+      rgba(0, 200, 230, 0.7),
+      rgba(0, 50, 70, 0.95) 75%
+    );
+  box-shadow:
+    0 6px 0 #050507,
+    0 0 22px rgba(0, 245, 255, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -4px 8px rgba(0, 0, 0, 0.4);
+}
+.touch-action-label {
+  font-family: var(--pixel);
+  font-size: 22px;
+  color: #fff;
+  letter-spacing: 0.02em;
+  position: relative;
+  z-index: 2;
+}
+.touch-action-btn-a .touch-action-label {
+  text-shadow:
+    0 0 8px var(--magenta),
+    0 0 18px var(--magenta),
+    0 1px 0 rgba(0, 0, 0, 0.6);
+}
+.touch-action-btn-b .touch-action-label {
+  text-shadow:
+    0 0 8px var(--cyan),
+    0 0 18px var(--cyan),
+    0 1px 0 rgba(0, 0, 0, 0.6);
+}
+.touch-action-ring {
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 1px dashed currentColor;
+  opacity: 0;
+  transition:
+    opacity 140ms,
+    transform 200ms;
 }
 .touch-action-btn:active {
-  background: rgba(255, 0, 110, 0.25);
-  box-shadow: 0 0 10px var(--magenta);
+  transform: translateY(4px) scale(0.97);
+  box-shadow:
+    0 1px 0 #050507,
+    0 0 36px currentColor,
+    inset 0 0 18px rgba(0, 0, 0, 0.5);
+}
+.touch-action-btn:active .touch-action-ring {
+  opacity: 1;
+  transform: scale(1.08);
+}
+@media (max-width: 620px) {
+  .touch-gp {
+    padding: 18px 14px;
+    border-radius: 16px;
+  }
+  .touch-gp-col {
+    gap: 14px;
+  }
+  .touch-dpad {
+    width: 144px;
+    height: 144px;
+  }
+  .touch-dpad-btn {
+    width: 46px;
+    height: 46px;
+    border-radius: 8px;
+  }
+  .touch-dpad-btn-up,
+  .touch-dpad-btn-down {
+    left: 49px;
+  }
+  .touch-dpad-btn-left,
+  .touch-dpad-btn-right {
+    top: 49px;
+  }
+  .touch-dpad-hub {
+    top: 49px;
+    left: 49px;
+    width: 46px;
+    height: 46px;
+  }
+  .touch-action-btn {
+    width: 64px;
+    height: 64px;
+  }
+  .touch-action-buttons {
+    gap: 16px;
+  }
 }
 
 /* fake in-screen game */
